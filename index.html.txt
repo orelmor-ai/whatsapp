@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<title>פתיחת וואטסאפ אוראל מור</title>
+<script>
+  const phone = "972549025245";
+  const msg = "היי אוראל אשמח לשמוע על השיעורים! 💪";
+
+  const androidIntent =
+    "intent://send/?phone=" + phone +
+    "&text=" + encodeURIComponent(msg) +
+    "#Intent;scheme=whatsapp;end";
+
+  const universal =
+    "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+
+  if (/android/i.test(navigator.userAgent)) {
+    window.location.replace(androidIntent);   
+  } else {
+    window.location.replace(universal);     
+  }
+</script>
+</head>
+<body>
+<p>מעבירים אותך לוואטסאפ של אוראל...</p>
+</body>
+</html>
